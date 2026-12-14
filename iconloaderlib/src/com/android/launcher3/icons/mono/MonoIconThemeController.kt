@@ -155,10 +155,14 @@ class MonoIconThemeController(
         // Use BitmapDrawable instead of FastBitmapDrawable so that the colorState is
         // preserved in constantState
         // Inset the drawable according to the AdaptiveIconDrawable layers
+        val inset = getExtraInsetFraction() / (1 + 2 * getExtraInsetFraction())
         val monoDrawable =
-            BitmapDrawable(themedBitmap.mono).apply {
-                colorFilter = BlendModeColorFilter(colors[1], SRC_IN)
-            }
+            InsetDrawable(
+                BitmapDrawable(context.resources, themedBitmap.mono).apply {
+                    colorFilter = BlendModeColorFilter(colors[1], SRC_IN)
+                },
+                inset,
+            )
         return AdaptiveIconDrawable(ColorDrawable(colors[0]), monoDrawable)
     }
 }
